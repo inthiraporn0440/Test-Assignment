@@ -1,0 +1,38 @@
+import requests
+import pandas as pd
+
+url = "https://data.tmd.go.th/nwpapi/v1/forecast/location/hourly/at"
+
+querystring = {
+               "lat":"13.7466", 
+               "lon":"100.5390", 
+               "fields":"tc,rh", 
+               "duration":"48"
+               }
+
+headers = {
+    'accept': "application/jso",
+    'authorization': "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjdkNDU3ZDBkNDhjODMwNGI1MTAzNGE3M2RiMzEyNzAxMjhmYTdjMGYyYWJhMjQ4YjE1YmQxMjMzNmJhYjYyYzMxNzczOTcwZDNmMGE3MWNkIn0.eyJhdWQiOiIyIiwianRpIjoiN2Q0NTdkMGQ0OGM4MzA0YjUxMDM0YTczZGIzMTI3MDEyOGZhN2MwZjJhYmEyNDhiMTViZDEyMzM2YmFiNjJjMzE3NzM5NzBkM2YwYTcxY2QiLCJpYXQiOjE3NjE2NDQ3MjksIm5iZiI6MTc2MTY0NDcyOSwiZXhwIjoxNzkzMTgwNzI5LCJzdWIiOiI0NTc4Iiwic2NvcGVzIjpbXX0.Ex_P9gsdX1uj4Pfo2agsh6IeJY-POk9tBc-IKN8iF9x7rrltnmOhdA7hFqc4MmyqaJLnpmknIckEQseXA5iIt_z8tzbmgdWyMrutUEF4HGCFoYgCNyPMvEwvimVlZPvEDfpsGvWVmYUWval-m6L8R3gdBu52UCDMUzPb90yxaf8H-fCCcPSAqTT4UPewQE0Z_n4acrvL2y8YAoqWLsSF9ed4FHitzkE5bSIDhm-sgDzTzvzL-Gswr7PPtKpaDGeMQ8J9-OTUiKpgTvpGuTEQ9ksWas0z3NRnpN82gl3Hc0aCRWCOJfhOSWrZWd5HBVKAgtXQ62_oEvSAQgTycJoA8n3DlYyOG8UQN3MJI2FCx9NUAdXa28YydObBO3RPegxdI77wxzn1NnNeTkkGs3hfsmXv7EE6h7vIwl546acBeIiqHbzS0wqxXy21UTB0qVWCeuzyN6VcfyKSTUeH-j1kk3uZM6cCHtjv42XFPiYOFrQF-YLqBJ79m9GE6-4jErfUUDtIZk9ih36W35S2_PZ3dEBRnNBlkOzLtSg0-PW2becn8rlOSajoRUtQm8FJtBOzR7XKYyns4QpSeQ6ds61gkA0FXaX9xSfwXADH9erpBlVkvi63UbZp2_15lX7takR3Fie1CYI--LYdwO-JS0lPLiLCkrWqEXYSd3T-Dy6Dkow",
+    }
+
+response = requests.request("GET", url, headers=headers, params=querystring)
+
+data = response.json()
+
+records = []
+for item in data["WeatherForecasts"]:
+    lat = item["location"]["lat"]
+    lon = item["location"]["lon"]
+
+    for f in item["forecasts"]:
+        records.append({
+            "date_time": f["time"],
+            "latitude": lat,
+            "longitude": lon,
+            "temperature": f["data"]["rh"],  
+            "relative_humidity": f["data"]["tc"] 
+        })
+
+tmd = pd.DataFrame(records)
+
+display(tmd)

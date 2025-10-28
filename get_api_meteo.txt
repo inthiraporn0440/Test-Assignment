@@ -1,0 +1,32 @@
+import requests
+import pandas as pd
+
+url = "https://api.open-meteo.com/v1/forecast"
+
+querystring = {
+    "latitude": 13.7466,
+    "longitude": 100.5390,
+    "hourly": "temperature_2m,relative_humidity_2m",
+    "forecast_hours": "48",
+    "timezone": "Asia/Bangkok"
+}
+
+headers = {
+    'accept': "application/json"
+}
+
+response = requests.get(url, params=querystring, headers=headers)
+
+data_json = response.json()
+
+df = pd.DataFrame({
+    "date_time": data_json["hourly"]["time"],
+    "relative_humidity": data_json["hourly"]["temperature_2m"],
+    "temperature": data_json["hourly"]["relative_humidity_2m"]
+})
+
+df["latitude"] = data_json["latitude"]
+df["longitude"] = data_json["longitude"]
+
+
+display(df)

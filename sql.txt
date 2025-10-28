@@ -1,0 +1,9 @@
+%sql
+select tmd.*,
+opt.temperature AS temperature_openmeteo ,
+opt.relative_humidity AS relative_humidity_openmeteo,
+tmd.temperature - opt.temperature AS temperature_diff,
+tmd.relative_humidity - opt.relative_humidity AS relative_humidity_diff
+from prophecy_tmd tmd
+join prophecy_openmeteo opt
+on DATE(tmd.date_time) = DATE(opt.date_time)

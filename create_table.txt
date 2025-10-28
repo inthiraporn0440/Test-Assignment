@@ -1,0 +1,6 @@
+Table : prophecy_tmd
+spark.createDataFrame(tmd).createOrReplaceTempView("prophecy_tmd")
+
+
+Table : prophecy_openmeteo
+spark.createDataFrame(df).createOrReplaceTempView("prophecy_openmeteo")
